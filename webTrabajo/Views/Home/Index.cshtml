@@ -1,0 +1,91 @@
+﻿@{
+    ViewData["Title"] = "Bolsa de Empleos";
+}
+@model List<clsEntidades.AppLaboral.entLabTipoCategoria>
+@using (Html.BeginForm("Index", "Home", FormMethod.Post))
+{
+    <div class="container-fluid divAzul">
+        <div class="container divBusqueda">
+            @* <a class="txtBuscaLabel">Encuentra el trabajo que est&aacute;s buscando</a> *@
+            <p id="txtBuscaTitle">Encuentra el trabajo que est&aacute;s buscando</p>
+            <p id="txtBuscaLabel">Miles de oportunidades laborales te esperan en la Municipalidad de la Victoria</p>
+
+            <div class="divBusquedaForm">
+                <form class="form" action="/Home/Ofertas" method="get">
+                    <input type="search" id="formsearch" name="q" placeholder="Buscar...">
+
+                    <button type="submit">Buscar</button>
+                    @* <button type="submit" class="btnBlanco" onclick="location.href='/Home/Ofertas'">Buscar</button> *@
+                    @* <button type="submit" onclick="location.href='/Home/Ofertas'">Buscar</button> *@
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="container-fluid divPlomo">
+        <div class="container divCategorias">
+            <p class="txtCategoriasTitulo">Categor&iacute;as destacadas</p>
+            <div class="row">
+                @foreach (var item in Model)
+                {
+                    <div class="divCategoria col-xs-6 col-sm-4 col-md-4 col-lg-3" onclick="subShowOfertas('@item.IdTipoCategoria', 'Prueba');">
+                        <div class="divTextos">
+                            <b class="@item.LogoIcono"></b>
+                            <p>@item.TipoCategoria</p>
+                            <c>@item.Enunciado</c>
+                            <d>@item.CantidadAnuncios vacantes</d>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid divPlomo">
+        <div class="container divContactos">
+            <p class="txtContactosTitulo">Contacto</p>
+            <div class="row">
+
+                <div class="divContacto col-xs-12 col-sm-12 col-md-6 col-lg-4">
+                    <div class="divTextos">
+                        <b class="bi bi-geo-alt-fill"></b>
+                        <p>Ubicaci&oacute;n</p>
+                        <c>Av. Iquitos Nº 500, Lima 13 - Per&uacute;</c>
+                    </div>
+                </div>
+
+                <div class="divContacto col-xs-12 col-sm-12 col-md-6 col-lg-4">
+                    <div class="divTextos">
+                        <b class="bi bi-telephone-fill"></b>
+                        <p>Tel&eacute;fono</p>
+                        <c>Palacio Municipal (01)5102070</c>
+                    </div>
+                </div>
+
+                <div class="divContacto col-xs-12 col-sm-12 col-md-6 col-lg-4">
+                    <div class="divTextos">
+                        <b class="bi bi-envelope-fill"></b>
+                        <p>Email</p>
+                        <c>consultaseinformes@munilavictoria.gob.pe</c>
+                        <c>buzondesugerencias@munilavictoria.gob.pe</c>
+                        <c>denunciasyquejas@munilavictoria.gob.pe</c>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+}
+
+@section scripts {
+    <script>
+
+        function subShowOfertas(prmIdCategoria, prmTxtBuscar) {
+            var urlNoticia = "@Url.Action("Ofertas", "Home")" + "?IdCategoria=" + prmIdCategoria + " & strBuscar='" + prmTxtBuscar + " '";
+
+            document.location.href = urlNoticia;
+        }
+
+    </script>
+}

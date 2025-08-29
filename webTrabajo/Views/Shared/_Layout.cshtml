@@ -1,0 +1,129 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MLV - @ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/webTrabajo.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    @*<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>*@
+    <script src="~/js/chart.js"></script>
+    <script src="~/js/chartdatalabels.js"></script>
+    <script src="~/js/xlsx.full.min.js"></script>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom ">
+            <div class="container-fluid">
+                <img class="imglogo" href="~/" src="~/img/lavictoriaestademoda.png" asp />
+                <a class="navbar-brand txtTitle" asp-area="" asp-controller="Home" asp-action="Index">Portal de Empleos</a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+@* 
+                <div class="navbar-right">
+                    <ul class="navbar-nav flex-grow-1">
+
+                        @if (@ViewBag.IdTipoPersona == 1)
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle bi bi-person-fill" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    &nbsp;@ViewBag.UserName
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                                    <li><a class="dropdown-item nav-link bi bi-person-fill" asp-area="" asp-controller="Home" asp-action="Registro">&nbsp;&nbsp;Mi cuenta</a></li>
+                                    <li><a class="dropdown-item nav-link bi bi-file-ruled" asp-area="" asp-controller="Home" asp-action="Postulaciones">&nbsp;&nbsp;Mis Postulaciones</a></li>
+                                    <li><a class="dropdown-item nav-link bi bi-door-open" asp-area="" asp-controller="Home" asp-action="Login">&nbsp;&nbsp;Cerrar Sesion</a></li>
+                                </ul>
+                            </li>
+                        }
+                        else if (@ViewBag.IdTipoPersona == 2)
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle bi bi-building" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    &nbsp;@ViewBag.RazonSocial
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                                    <li><a class="dropdown-item nav-link bi bi-building" asp-area="" asp-controller="Business" asp-action="Registro">&nbsp;&nbsp;Mi cuenta</a></li>
+                                    <li><a class="dropdown-item nav-link bi bi-file-ruled" asp-area="" asp-controller="Business" asp-action="Publicaciones">&nbsp;&nbsp;Mis Publicaciones</a></li>
+                                    <li><a class="dropdown-item nav-link bi bi-door-open" asp-area="" asp-controller="Home" asp-action="Login">&nbsp;&nbsp;Cerrar Sesion</a></li>
+                                </ul>
+                            </li>
+                        }
+                        else if (@ViewBag.IdTipoPersona == 9)
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle bi bi-bank2" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    &nbsp;@ViewBag.RazonSocial
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                                    <li><a class="dropdown-item nav-link bi bi-file-ruled" asp-area="" asp-controller="Admin" asp-action="Index">&nbsp;&nbsp;Ofertas Publicadas</a></li>
+                                    <li><a class="dropdown-item nav-link bi bi-door-open" asp-area="" asp-controller="Home" asp-action="Login">&nbsp;&nbsp;Cerrar Sesion</a></li>
+                                </ul>
+                            </li>
+                        }
+                        else
+                        {
+                            <a class="nav-link bi bi-door-open" asp-area="" asp-controller="Home" asp-action="Login">&nbsp;Iniciar Sesion</a>
+                        }
+
+                    </ul>
+                </div>
+ *@
+                <div class="navbar-collapse collapse d-sm-inline-flex">
+                    <ul class="navbar-nav ms-auto">
+                        @* <li class="nav-item"><a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a></li> *@
+                        @* <li class="nav-item"><a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a></li> *@
+
+
+
+                        @if (@ViewBag.IdTipoPersona == 1)
+                        {
+                            <li class="nav-item"><a class="nav-link bi bi-file-ruled" asp-area="" asp-controller="Home" asp-action="Postulaciones">&nbsp;Mis Postulaciones</a></li>
+                            <li class="nav-item"><a class="nav-link bi bi-person-fill" asp-area="" asp-controller="Home" asp-action="Registro">&nbsp;@ViewBag.UserName</a></li>
+                            <li class="nav-item"><a class="nav-link bi bi-door-open" asp-area="" asp-controller="Home" asp-action="Login">&nbsp;Cerrar Sesion</a></li>
+                        }
+                        else if (@ViewBag.IdTipoPersona == 2)
+                        {
+                            <li class="nav-item"><a class="dropdown-item nav-link bi bi-file-ruled" asp-area="" asp-controller="Business" asp-action="Publicaciones">&nbsp;Mis Publicaciones</a></li>
+                            <li class="nav-item"><a class="dropdown-item nav-link bi bi-building" asp-area="" asp-controller="Business" asp-action="Registro">&nbsp;@ViewBag.RazonSocial</a></li>
+                            <li class="nav-item"><a class="dropdown-item nav-link bi bi-door-open" asp-area="" asp-controller="Home" asp-action="Login">&nbsp;Cerrar Sesion</a></li>
+                        }
+                        else if (@ViewBag.IdTipoPersona == 9)
+                        {
+                            <li class="nav-item"><a class="dropdown-item nav-link bi bi-file-ruled" asp-area="" asp-controller="Admin" asp-action="Index">&nbsp;Ofertas Publicadas</a></li>
+                            <li class="nav-item"><a class="dropdown-item nav-link bi bi-door-open" asp-area="" asp-controller="Home" asp-action="Login">&nbsp;Cerrar Sesion</a></li>
+                        }
+                        else
+                        {
+                            <li class="nav-item"><a class="nav-link bi bi-door-open" asp-area="" asp-controller="Home" asp-action="Login">&nbsp;Iniciar Sesion</a></li>
+                        }
+
+
+
+                    </ul>
+                </div>
+
+            </div>
+        </nav>
+    </header>
+
+    <main role="main" class="pb-3">
+        @RenderBody()
+    </main>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy;2025 - Municipalidad de la Victoria - <a asp-area="" asp-controller="Home" asp-action="Index">Todos los derechos reservados.</a>
+        </div>
+    </footer>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,46 @@
+﻿@{
+    ViewData["Title"] = "Recuperar contraseña";
+}
+
+@model clsEntidades.entAppUsuario
+@using (Html.BeginForm("Token", "Home", FormMethod.Post))
+{
+    <div class="container-fluid divPlomo">
+        <div class="divLogin container">
+            <div class="row">
+                <div class="divMensaje col-md-6 col-sm-12">
+                    <p id="lblMensajeTitle">Encuentra el trabajo</p>
+                    <p id="lblMensajeTitle">
+                        <a>que </a>
+                        <a id="lblAzul">est&aacute;s buscando.</a>
+                    </p>
+                    <img class="imglogo" href="~/" src="~/img/lavictoria.png" />
+                </div>
+                <div class="divLogeo col-md-6 col-sm-12">
+                    <t>Recuperacion de Contraseña</t>
+
+                    @if (ViewBag.MsgError != null)
+                    {
+                        <div class="alert alert-danger divIzquierda">
+                            <p><strong>Error al ingresar datos para recuperaci&oacute;n</strong></p>
+                            @Html.Raw(ViewBag.MsgError)
+                        </div>
+                    }
+                    @*
+                    <div class="row">
+                        <div class="form-group col-md-12 col-sm-12">
+                            <label class="form-label" style="font-weight:bold; font-size:1.25em">Ingrese su</label>
+                        </div>
+                    </div>
+                    *@
+
+                    @Html.TextBoxFor(model => model.Correo, new { htmlAttributes = new { @class = "form-control" }, placeholder = "Correo de registro" })
+                    @Html.TextBoxFor(model => model.NumeroDocumento, new { htmlAttributes = new { @class = "form-control" }, placeholder = "Numero de documento de identidad" })
+                    @Html.TextBoxFor(model => model.ResToken, new { htmlAttributes = new { @class = "form-control" }, placeholder = "Token de validacion" })
+                    <button type="submit" class="btnAzul">Recuperar contraseña</button>
+                    <a href="@Url.Action("Login", "Home")" class="btnBlanco">Iniciar Sesion</a>
+                </div>
+            </div>
+        </div>
+    </div>
+}

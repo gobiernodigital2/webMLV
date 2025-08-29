@@ -1,0 +1,356 @@
+﻿@{
+    ViewData["Title"] = "Administrador del Sistema";
+}
+
+@model clsEntidades.AppLaboral.entLabAnuncio
+@using (Html.BeginForm("Index", "Admin", FormMethod.Post))
+{
+    <div class="container-fluid divPlomo">
+        <div class="divAdmin row">
+            <div class="col-md-4 col-sm-12" style="padding-top: 25px; padding-left: 15px; padding-right: 15px">
+                <canvas id="imgCuadroAnuncios" hidden="hidden"></canvas>
+            </div>
+            <div class="col-md-4 col-sm-12" style="padding-top: 25px; padding-left: 15px; padding-right: 15px">
+                <canvas id="imgCuadroVacantes" hidden="hidden"></canvas>
+            </div>
+            <div class="col-md-4 col-sm-12" style="padding-top: 25px; padding-left: 15px; padding-right: 15px">
+                <canvas id="imgCuadroPostulaciones" hidden="hidden"></canvas>
+            </div>
+        </div>
+        <div class="divAdmin row">
+            <div class="divTitulo col-md-12 col-sm-12" style="padding-top: 0px; padding-left: 50px; padding-right: 50px">
+                <p class="lblMensajeTitle">
+                    <b>Cuadro General de la Bolsa de Trabajo</b><br />
+                    <c>( Ultimos 12 meses )</c>
+                </p>
+                <canvas id="imgCuadroPorMes" style="height:250px; width:100%"></canvas>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container-fluid divPlomo">
+
+        <div class="divAdmin" style="padding-bottom: 150px;">
+            <div class="divTitulo">
+                <p class="lblMensajeTitle">Reporte de la Bolsa de Empleos</p>
+            </div>
+
+            <div class="divFiltros row">
+                <div class="col-lg-2 col-md-4 col-sm-12">
+                    <div class="cell">
+                        @Html.LabelFor(model => model.FechaPublicacionDesde, htmlAttributes: new { @class = "control-label etiqueta" })
+                    </div>
+                    <div class="cell">
+                        @Html.EditorFor(model => model.FechaPublicacionDesde, new { htmlAttributes = new { @class = "form-control", autocomplete = "off" } })
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-sm-12">
+                    <div class="cell">
+                        @Html.LabelFor(model => model.FechaPublicacionHasta, htmlAttributes: new { @class = "control-label etiqueta" })
+                    </div>
+                    <div class="cell">
+                        @Html.EditorFor(model => model.FechaPublicacionHasta, new { htmlAttributes = new { @class = "form-control", autocomplete = "off" } })
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-3 col-sm-12">
+                    <button type="submit" class="btnAzul">Buscar</button>
+                </div>
+            </div>
+
+            <div class="divTabla col-md-12">
+                <table id="miTabla">
+                    <thead>
+                        <tr>
+                            <th>Empresa</th>
+                            <th>Anuncio</th>
+                            <th>Publicado</th>
+                            <th>Categoria</th>
+                            <th>Modalidad</th>
+                            <th>Vacantes</th>
+                            <th>Postulantes</th>
+                            <th>Contratados</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.lstAnuncios)
+                        {
+                            <tr>
+                                <td>@Html.DisplayFor(modelItem => item.Empresa)</td>
+                                <td>@Html.DisplayFor(modelItem => item.Anuncio)</td>
+                                <td>@Html.DisplayFor(modelItem => item.FechaPublicacion)</td>
+                                <td>@Html.DisplayFor(modelItem => item.TipoCategoria)</td>
+                                <td>@Html.DisplayFor(modelItem => item.TipoModalidad)</td>
+                                <td>@Html.DisplayFor(modelItem => item.Vacantes)</td>
+                                <td>@Html.DisplayFor(modelItem => item.NumeroPostulaciones)</td>
+                                <td>@Html.DisplayFor(modelItem => item.NumeroContratados)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+                
+            </div>
+
+            <a href="#" class="btnAzul btnExportar" onclick="exportarTablaAExcelXlsx('miTabla', 'ReporteBolsaTrabajo')">Exportar a Excel</a>
+        </div>
+
+    </div>
+    
+}
+
+@section Scripts {
+    <script>
+        Chart.register(ChartDataLabels);
+        /*
+        var varColores = [
+            'rgba(255, 99, 132, 0.7)',    // Rojo
+            'rgba(54, 162, 235, 0.7)',    // Azul
+            'rgba(255, 206, 86, 0.7)',    // Amarillo
+            'rgba(75, 192, 192, 0.7)',    // Verde
+            'rgba(153, 102, 255, 0.7)',   // Púrpura
+            'rgba(255, 159, 64, 0.7)',    // Naranja
+            'rgba(201, 203, 207, 0.7)',   // Gris
+            'rgba(255, 135, 204, 0.7)',   // Rosa
+            'rgba(102, 255, 153, 0.7)',   // Verde Menta
+            'rgba(255, 255, 102, 0.7)',   // Amarillo Claro
+            'rgba(128, 0, 128, 0.7)',     // Morado Oscuro
+            'rgba(0, 128, 128, 0.7)'      // Cian
+        ];
+        var varBordes = [
+            'rgba(255, 99, 132, 1)',
+            'rgba(54, 162, 235, 1)',
+            'rgba(255, 206, 86, 1)',
+            'rgba(75, 192, 192, 1)',
+            'rgba(153, 102, 255, 1)',
+            'rgba(255, 159, 64, 1)',
+            'rgba(201, 203, 207, 1)',
+            'rgba(255, 135, 204, 1)',
+            'rgba(102, 255, 153, 1)',
+            'rgba(255, 255, 102, 1)',
+            'rgba(128, 0, 128, 1)',
+            'rgba(0, 128, 128, 1)'
+        ];
+
+        //| Cuadro comparativo Anuncios mensual -----------------------------------------------------------------------------------------------
+        // var objChartJSAnuncios = document.getElementById('imgCuadroAnuncios').getContext('2d');             // 1. Configura y dibuja el gráfico
+        // var daoJSONAnuncios = JSON.parse('@Html.Raw(ViewBag.lstGraficoAnuncios)');                          // 2. Obtén los datos del backend
+        // var daoLabelsAnuncios = daoJSONAnuncios.map(item => item.PeriodoPublicacion);                       // 3. Extrae las etiquetas
+        // var daoValuesAnuncios = daoJSONAnuncios.map(item => item.NumeroAnuncios);                           // 4. Extrae los valores
+        // var objCuadroAnuncios = new Chart(objChartJSAnuncios, {                                             //
+        //     type: 'bar',                                                                                    // 5. Puedes cambiarlo a 'line', 'pie', 'bar', etc.
+        //     data: { labels: daoLabelsAnuncios,
+        //             datasets: [{label: 'Anuncios por Mes',
+        //                         data: daoValuesAnuncios,
+        //                         backgroundColor: varColores,
+        //                         borderColor: varBordes,
+        //                         borderWidth: 1}] },
+        //     options: { scales: { y: { beginAtZero: true } } } });
+
+        //| Cuadro comparativo Anuncios mensual -----------------------------------------------------------------------------------------------
+        var objChartJSAnuncios = document.getElementById('imgCuadroAnuncios').getContext('2d');             // 1. Configura y dibuja el gráfico
+        var daoJSONAnuncios = JSON.parse('@Html.Raw(ViewBag.lstGraficoAnuncios)');                          // 2. Obtén los datos del backend
+        var daoLabelsAnuncios = daoJSONAnuncios.map(item => item.PeriodoPublicacion);                       // 3. Extrae las etiquetas
+        var daoValuesAnuncios = daoJSONAnuncios.map(item => item.NumeroAnuncios);                           // 4. Extrae los valores
+        var objCuadroAnuncios = new Chart(objChartJSAnuncios, {                                             //
+            type: 'pie',                                                                                    // 5. Puedes cambiarlo a 'line', 'pie', 'bar', etc.
+            data: { labels: daoLabelsAnuncios,
+                    datasets: [{label: 'Anuncios por Mes',
+                                data: daoValuesAnuncios,
+                                backgroundColor: varColores,
+                                borderColor: varBordes,
+                                borderWidth: 1}] },
+            options: {
+                plugins: {
+                    datalabels: {
+                        display: true,
+                        color: '#fff',
+                        font: {
+                            weight: 'bold',
+                            size: 14
+                        },
+                        anchor: 'center',
+                        align: 'center',
+                        textAlign: 'center',
+                        formatter: function(value, context) {
+                            var label = context.chart.data.labels[context.dataIndex];
+                            var sum = context.dataset.data.reduce((a, b) => a + b, 0);
+                            var percentage = (value * 100 / sum).toFixed(0);
+                            return label + '\n' + 'Anuncios: ' + value + '\n' + percentage + '%';
+                            /// return 'Anuncios: ' + value + '\n' + percentage + '%';
+                        }
+                    },
+                    legend: { 
+                        position: 'bottom',
+                    },
+                    title: {
+                        display: true,
+                        text: 'ANUNCIOS PUBLICADOS POR PERIODO',
+                        font: { size: 18, weight: 'bold' }
+                    }
+                },
+            } });
+
+        //| Cuadro comparativo Vacantes mensual -----------------------------------------------------------------------------------------------
+        var objChartJSVacantes = document.getElementById('imgCuadroVacantes').getContext('2d');             // 1. Configura y dibuja el gráfico
+        var daoJSONVacantes = JSON.parse('@Html.Raw(ViewBag.lstGraficoVacantes)');                          // 2. Obtén los datos del backend
+        var daoLabelsVacantes = daoJSONVacantes.map(item => item.PeriodoPublicacion);                       // 3. Extrae las etiquetas
+        var daoValuesVacantes = daoJSONVacantes.map(item => item.NumeroVacantes);                           // 4. Extrae los valores
+        var objCuadroVacantes = new Chart(objChartJSVacantes, {                                             //
+            type: 'pie',                                                                                    // 5. Puedes cambiarlo a 'line', 'pie', 'bar', etc.
+            data: { labels: daoLabelsVacantes,
+                    datasets: [{label: 'Vacantes por Mes',
+                                data: daoValuesVacantes,
+                                backgroundColor: varColores,
+                                borderColor: varBordes,
+                                borderWidth: 1}] },
+            options: {
+                plugins: {
+                    datalabels: {
+                        display: true,
+                        color: '#fff',
+                        font: {
+                            weight: 'bold',
+                            size: 14
+                        },
+                        anchor: 'center',
+                        align: 'center',
+                        textAlign: 'center',
+                        formatter: function(value, context) {
+                            var label = context.chart.data.labels[context.dataIndex];
+                            var sum = context.dataset.data.reduce((a, b) => a + b, 0);
+                            var percentage = (value * 100 / sum).toFixed(0);
+                            return label + '\n' + 'Vacantes: ' + value + '\n' + percentage + '%';
+                            /// return 'Vacantes: ' + value + '\n' + percentage + '%';
+                        }
+                    },
+                    legend: {
+                        position: 'bottom',
+                    },
+                    title: {
+                        display: true,
+                        text: 'VACANTES OFERTADAS POR PERIODO',
+                        font: { size: 18, weight: 'bold' }
+                    }
+                },
+            } });
+
+        //| Cuadro comparativo Postulaciones mensual -----------------------------------------------------------------------------------------------
+        var objChartJSPostulaciones = document.getElementById('imgCuadroPostulaciones').getContext('2d');   // 1. Configura y dibuja el gráfico
+        var daoJSONPostulaciones = JSON.parse('@Html.Raw(ViewBag.lstGraficoPostulaciones)');                // 2. Obtén los datos del backend
+        var daoLabelsPostulaciones = daoJSONPostulaciones.map(item => item.PeriodoPublicacion);             // 3. Extrae las etiquetas
+        var daoValuesPostulaciones = daoJSONPostulaciones.map(item => item.NumeroPostulaciones);            // 4. Extrae los valores
+        var objCuadroPostulaciones = new Chart(objChartJSPostulaciones, {                                   //
+            type: 'pie',                                                                                    // 5. Puedes cambiarlo a 'line', 'pie', 'bar', etc.
+            data: { labels: daoLabelsPostulaciones,
+                    datasets: [{label: 'Postulaciones por Mes',
+                                data: daoValuesPostulaciones,
+                                backgroundColor: varColores,
+                                borderColor: varBordes,
+                                borderWidth: 1}] },
+            options: {
+                plugins: {
+                    datalabels: {
+                        display: true,
+                        color: '#fff',
+                        font: {
+                            weight: 'bold',
+                            size: 14
+                        },
+                        anchor: 'center',
+                        align: 'center',
+                        textAlign: 'center',
+                        formatter: function(value, context) {
+                            var label = context.chart.data.labels[context.dataIndex];
+                            var sum = context.dataset.data.reduce((a, b) => a + b, 0);
+                            var percentage = (value * 100 / sum).toFixed(0);
+                            return label + '\n' + 'Postulantes: ' + value + '\n' + percentage + '%';
+                            /// return 'Postulantes: ' + value + '\n' + percentage + '%';
+                        }
+                    },
+                    legend: {
+                        position: 'bottom',
+                    },
+                    title: {
+                        display: true,
+                        text: 'POSTULACIONES POR PERIODO',
+                        font: { size: 18, weight: 'bold' }
+                    }
+                },
+            } });
+            */
+        //| Cuadro comparativo general mensual -----------------------------------------------------------------------------------------------
+        var objChartJS = document.getElementById('imgCuadroPorMes').getContext('2d');   // 1. Configura y dibuja el gráfico
+        var daoJSON = JSON.parse('@Html.Raw(ViewBag.lstGrafico)');                      // 2. Obtén los datos del backend
+        var objGrafico = new Chart(objChartJS, {                                        // 3. Cargar la Grafica
+            type: 'line',                                                               // <-- Cambia 'bar' por 'line'
+            data: {
+                labels: daoJSON.lstFechaPublicacion,                                    // 3.1 Etiqueta de los meses
+                datasets: [
+                          {                                                             // 3.2 Indicador Anuncios
+                              label: 'Anuncios',
+                              data: daoJSON.lstNumeroAnuncios,
+                              backgroundColor: 'rgba(54, 162, 255, 1)',
+                              borderColor: 'rgba(54, 162, 255, 1)',
+                              borderWidth: 2.5
+                          },
+                          {                                                             // 3.3 Indicador Vacantes
+                              label: 'Vacantes',
+                              data: daoJSON.lstNumeroVacantes,
+                              backgroundColor: 'rgba(80, 225, 50, 1)',
+                              borderColor: 'rgba(80, 225, 50, 1)',
+                              borderWidth: 2.5
+                          },
+                          {                                                             // 3.4 Indicador Postulaciones
+                              label: 'Postulantes',
+                              data: daoJSON.lstNumeroPostulaciones,
+                              backgroundColor: 'rgba(255, 100, 50, 1)',
+                              borderColor: 'rgba(255, 100, 50, 1)',
+                              borderWidth: 3
+                          }
+                ]
+            },
+            options: {
+                responsive: false,
+                scales: { 
+                    x: { beginAtZero: true },
+                    y: { beginAtZero: true }
+                },
+                plugins: {
+                    datalabels: {
+                        display: true,
+                        color: '#fff',
+                        anchor: 'center',
+                        align: 'center',
+                        textAlign: 'center',
+                        font: { weight: 'bold', },
+                        formatter: function(value, context) {
+                            var label = context.dataset.label;
+                            var sum = context.dataset.data.reduce((a, b) => a + b, 0);
+                            var percentage = (value * 100 / sum).toFixed(1);
+                            return ''; // label + '\n' + value;
+                            //  return label + ': ' + value + ' (' + percentage + '%)';
+                            //  return label + ': ' + value + '\n(' + percentage + '%)';
+                        }
+                    },
+                    legend: {
+                        display: true,
+                        position: 'left' // 'bottom',
+                    },
+                    title: {
+                        display: false,
+                        text: 'CUADRO GENERAL DE ANUNCIOS VACANTES Y POSTULACIONES',
+                        font: { size: 18, weight: 'bold' },
+                        padding: 30
+                    }
+                },
+            }
+        });
+
+        function exportarTablaAExcelXlsx(idTabla, nombreArchivo) {
+            var tabla = document.getElementById(idTabla);
+            var wb = XLSX.utils.table_to_book(tabla, { sheet: "Datos" });
+
+            XLSX.writeFile(wb, nombreArchivo + '.xlsx');
+        }
+
+    </script>
+}

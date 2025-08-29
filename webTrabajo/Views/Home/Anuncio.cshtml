@@ -1,0 +1,100 @@
+﻿@{
+    ViewData["Title"] = "Ofertas Laboral";
+}
+@model clsEntidades.AppLaboral.entLabAnuncio
+@using (Html.BeginForm("Anuncio", "Home", FormMethod.Post))
+{
+    @Html.HiddenFor(model => model.IdAnuncio)
+    @Html.HiddenFor(model => model.Anuncio)
+    @Html.HiddenFor(model => model.Empresa)
+    <div class="container-fluid divPlomo">
+
+        @if (ViewBag.MsgError != null)
+        {
+            <div class="alert alert-danger divIzquierda">
+                <p><strong>Error al aplicar a la oferta laboral</strong></p>
+                @Html.Raw(ViewBag.MsgError)
+            </div>
+        }
+        @if (ViewBag.MsgCorrecto != null)
+        {
+            <div class="alert alert-success divIzquierda">
+                <p><strong>Mensaje del Sistema</strong></p>
+                @Html.Raw(ViewBag.MsgCorrecto)
+            </div>
+        }
+        @if (ViewBag.MsgObservado != null)
+        {
+            <div class="alert alert-danger divIzquierda">
+                <p><strong>Mensaje del Sistema</strong></p>
+                @Html.Raw(ViewBag.MsgObservado)
+            </div>
+        }
+        @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+        {
+            <div class="alert alert-warning divIzquierda">
+                <p><strong>Mensaje del Sistema</strong></p>
+                @Html.Raw(Model.ErrorMessage)
+            </div>
+        }
+
+        <div class="container divAnuncio">
+            <table>
+                <tr>
+                    <td rowspan="7"><img class="imglogo" href="~/" src="~/img/lavictoriaestademoda.png" /></td>
+                    <td colspan="2" class="txtPuesto">@Html.DisplayFor(model => model.Anuncio, new { htmlAttributes = new { @class = "form-control", @style = "border: none" } })</td>
+                </tr>
+                <tr>
+                    <td colspan="2" class="txtEmpresa">@Html.DisplayFor(model => model.Empresa, new { htmlAttributes = new { @class = "form-control", @style = "border: none" } })</td>
+                </tr>
+                <tr>
+                    <td><a class="lblTextos">Modalidad</a></td>
+                    <td>@Html.EditorFor(model => model.TipoModalidad, new { htmlAttributes = new { @class = "form-control txtTextos", @readonly = "readonly", @style = "border: none" } })</td>
+                </tr>
+                <tr>
+                    <td><a class="lblTextos">Vacantes</a></td>
+                    @* <td><a class="txtTextos">: @Html.DisplayFor(model => model.Vacantes) </a></td> *@
+                    <td>@Html.EditorFor(model => model.Vacantes, new { htmlAttributes = new { @class = "form-control txtTextos", @readonly = "readonly", @style = "border: none" } })</td>
+                </tr>
+                <tr>
+                    <td><a class="lblTextos">Sueldo</a></td>
+                    @* <td><a class="txtTextos">: @Html.DisplayFor(model => model.Sueldo) </a></td> *@
+                    <td>@Html.EditorFor(model => model.Sueldo, new { htmlAttributes = new { @class = "form-control txtTextos", @readonly = "readonly", @style = "border: none" } })</td>
+                </tr>
+                <tr>
+                    <td><a class="lblTextos">Publicado</a></td>
+                    @* <td><a class="txtTextos">: @Html.DisplayFor(model => model.FechaVencimiento) </a></td> *@
+                    <td>@Html.EditorFor(model => model.FechaVencimiento, new { htmlAttributes = new { @class = "form-control txtTextos", @readonly = "readonly", @style = "border: none" } })</td>
+                </tr>
+            </table>
+            <div class="divDescripcion">
+                <a class="txtTitulo">Descripcion:</a>
+                @Html.TextAreaFor(model => model.Descripcion, new { @class = "form-control", @readonly = "readonly", rows = 25 })
+            </div>
+            <div class="divRequisitos">
+                <a class="txtTitulo">Requisitos:</a>
+                @Html.TextAreaFor(model => model.Condiciones, new { @class = "form-control", @readonly = "readonly", @id = "editorCondiciones", rows = 10 })
+            </div>
+
+            @if (@ViewBag.IdTipoPersona != 9)
+            {
+                <div class="divBoton">
+                    @* <button class="btnAzul" onclick="location.href='/Home/Ofertas'">Postular</button> *@
+                    @if (string.IsNullOrEmpty(Model.ErrorMessage))
+                    {
+                        <button class="button btnAzul">Postular</button>
+                    }
+                    else
+                    {
+                        @* <button class="btnNegro">Cancelar postulacion</button> *@
+                        @* <button class="btnNegro" onclick="location.href='/Home/Anuncio?IdAnuncio=' + @Model.IdAnuncio + '&IdTipoAccion=2'">Cancelar postulacion</button> *@
+                        @* <a href="location.href='/Home/Anuncio?IdAnuncio=' + @Model.IdAnuncio + '&IdTipoAccion=2'">Cancelar postulacion</a> *@
+                        <a href="@Url.Action("Anuncio", "Home", new { IdAnuncio = @Model.IdAnuncio, IdTipoAccion = 2 }, null)" class="col-md-2 col-sm-6 divBoton button btnNegro">Cancelar postulacion</a>
+                    }
+                </div>
+            }
+
+        </div>
+
+    </div>
+}

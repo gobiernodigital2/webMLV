@@ -1,0 +1,1071 @@
+:root {
+    --appHeaderTopLineSize: 1px;
+    --appHeaderColor: rgb(0, 125, 255); /* rgb(235 250 255); */
+    --appHeaderColorTo: rgb(0, 75, 255); /* rgb(0, 110, 133)   rgb(0 75 90); */
+    --appHeaderColorMovil: rgb(0, 210, 255);
+    --appHeaderPctjDesde: 15%;
+    --appHeaderPctjHasta: 75%;
+    /*----------------------------------------------------------------------------------*/
+    --appHeaderMenu: rgb(35 35 35);
+    --appHeaderMenuOver: rgb(0, 210, 255);
+    --appHeaderMenuTexto: rgb(235 235 235);
+    --appHeaderMenuTextoOver: rgb(255 255 255);
+    --appHeaderMenuLine: rgb(85 85 85);
+    /*##################################################################################*/
+    --appBodyFindTextFont: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --appBodyFindTextSize: 1.15rem;
+    --appBodyCategoriasTextSize: 1.75rem;
+    --appColorNegroMate: rgb(90 90 90); /* rgb(60 60 60); */
+    --appColorNegroBrillo: rgb(0 0 0);
+    --appColorAzul: rgb(0 32 96);
+    --appColorAzulino: rgb(80 150 255); /* rgb(40 136 255); */
+    --appColorAzulinoOver: rgb(0 125 255);
+    --appColorPlomo: rgb(200 200 200);
+    --appColorPlomoClaro: rgb(240 240 240);
+    --appColorBlanco: rgb(255 255 255);
+}
+
+html {
+  font-size: 14px;
+}
+
+/* Estilo del contenedor principal para que los elementos hijos se posicionen en relación a él */
+.dropdown {
+    position: relative;
+    display: inline-block;
+    color: yellow;
+}
+
+/* Estilo del enlace que activa el menú */
+.dropdown-toggle {
+    text-decoration: none;
+    padding: 10px 15px;
+    background-color: var(--appColorPlomoClaro);
+    color: var(--appColorBlanco);
+    border-radius: 25px;
+    border-left: 25px solid var(--appColorPlomoClaro);
+    border-right: 20px solid var(--appColorPlomoClaro);
+}
+
+/* Estilo del menú desplegable */
+.dropdown-menu {
+    color: greenyellow;
+    display: none; /* ¡Clave! Oculta el menú por defecto */
+    position: absolute;
+    top: 100%; /* Lo posiciona justo debajo del enlace */
+    left: 0;
+    min-width: 150px;
+    background-color: var(--appColorPlomoClaro);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 15px 15px 12px 12px;
+    z-index: 1000;
+    padding: 10px 0;
+    border-left: 10px solid var(--appColorPlomoClaro);
+    border-right: 10px solid var(--appColorPlomoClaro);
+}
+
+    /* Estilo para los enlaces dentro del menú */
+    .dropdown-menu a {
+        color: red;
+        padding: 10px 15px;
+        text-decoration: none;
+        display: block; /* Cada enlace en una nueva línea */
+        border-left: 15px solid var(--appColorPlomoClaro);
+        border-right: 35px solid var(--appColorPlomoClaro);
+        border-radius: 10px;
+    }
+
+        .dropdown-menu a:hover {
+            background-color: var(--appColorPlomo);
+            color: white;
+            border-left: 15px solid var(--appColorPlomo);
+            border-right: 35px solid var(--appColorPlomo);
+        }
+
+
+/* Oculta el menú por defecto */
+/*.dropdown-menu {
+    display: none;*/
+    /* ...otros estilos... */
+/*}*/
+
+    /* Muestra el menú cuando tiene la clase 'show' */
+    .dropdown-menu.show {
+        display: block;
+    }
+
+
+
+
+
+
+@media (min-width: 768px) {
+
+  html {
+    font-size: 16px;
+  }
+
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.imglogo {
+    background-color: none;
+    margin: 0;
+    width: 150px;
+}
+
+.txtTitle {
+    font-family: 'Arial Rounded MT';
+    font-size: 2rem;
+    padding-left: 15px;
+    /*padding-left: 10%*/
+}
+
+@media (max-width: 768px) {
+
+    .imglogo {
+        background-color: none;
+        margin: 0;
+        width: 100px;
+    }
+
+    .txtTitle {
+        font-family: 'Arial Rounded MT';
+        font-size: 1.5rem;
+        padding-left: 1px;
+        /*padding-left: 10%*/
+    }
+
+}
+
+/****************************************************************************/
+/****************************************************************************/
+
+.btnAzul {
+    background-color: var(--appColorAzulino);
+    border: 1px solid var(--appColorAzulino); /* none */
+    border-radius: 8px;
+    color: var(--appColorBlanco);
+    cursor: pointer;
+    font-family: var(--appBodyFindTextFont);
+    font-size: var(--appBodyFindTextSize);
+    height: 50px; /***  50px  ***/
+    margin: 10px;
+    /*margin: 20px 0px 35px 0px;*/
+    /*padding: 10px 25px;*/
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    text-decoration: none;
+    min-height: 40px;
+    min-width: 100px;
+    /*width: 80%;*/
+}
+
+    .btnAzul:hover {
+        border: 1px solid var(--appColorAzulinoOver);
+        background-color: var(--appColorAzulinoOver);
+        color: var(--appColorBlanco);
+    }
+
+.btnBlanco {
+    background-color: var(--appColorBlanco);
+    border: 1px solid var(--appColorAzulino);
+    border-radius: 8px;
+    color: var(--appColorAzulino);
+    cursor: pointer;
+    font-family: var(--appBodyFindTextFont);
+    font-size: var(--appBodyFindTextSize);
+    height: 50px; /***  50px  ***/
+    /*margin: 10px;*/
+    /*margin: 20px 0px 35px 0px;*/
+    /*padding: 12px 20px;*/
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    /*width: 80%;*/
+}
+
+    .btnBlanco:hover {
+        border: 1px solid var(--appColorAzulinoOver);
+        background-color: var(--appColorAzulinoOver);
+        color: var(--appColorBlanco);
+    }
+
+.btnNegro {
+    background-color: var(--appColorNegroMate);
+    border: 1px solid var(--appColorNegroMate); /* none */
+    border-radius: 8px;
+    color: var(--appColorBlanco);
+    cursor: pointer;
+    font-family: var(--appBodyFindTextFont);
+    font-size: var(--appBodyFindTextSize);
+    height: 50px; /***  50px  ***/
+    margin: 10px;
+    /*margin: 20px 0px 35px 0px;*/
+    /*padding: 10px 25px;*/
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    /*width: 80%;*/
+}
+
+    .btnNegro:hover {
+        border: 1px solid var(--appColorNegroBrillo);
+        background-color: var(--appColorNegroBrillo);
+        color: var(--appColorBlanco);
+    }
+
+
+/****************************************************************************/
+/*
+.divRegistre .divOfertas .rowcenter .btnAzul {
+    background-color: var(--appColorAzulino);
+    border: 1px solid var(--appColorAzulino);
+    border-radius: 8px;
+    color: var(--appColorBlanco);
+    font-family: var(--appBodyFindTextFont);
+    font-size: var(--appBodyFindTextSize);
+    height: 50px;
+    margin: 20px 0px 35px 0px;
+    padding: 10px 75px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+    .divRegistre .divOfertas .rowcenter .btnAzul:hover {
+        border: 1px solid var(--appColorAzulinoOver);
+        background-color: var(--appColorAzulinoOver);
+        color: var(--appColorBlanco);
+    }
+
+
+
+    */
+
+
+/****************************************************************************/
+/****************************************************************************/
+
+
+
+
+
+
+
+
+
+
+
+
+.divAzul {
+    background-color: var(--appColorAzul);
+}
+
+.divPlomo {
+    background-color: var(--appColorPlomoClaro);
+    border-top: 1px solid var(--appColorBlanco);
+}
+
+.divOculto {
+    display: none;
+    border: 5px solid red;
+}
+
+.divIzquierda {
+    text-align: left;
+}
+
+.divCentro {
+    text-align: center;
+}
+
+.divBusqueda {
+    background-color: var(--appColorAzul);
+    color: var(--appColorBlanco);
+    font-family: Tahoma;
+    /*height: 200px;*/
+    text-align: center;
+    padding-top: 20px;
+    padding-bottom: 35px;
+}
+
+    .divBusqueda p {
+        margin-top: 0;
+        margin-bottom: 5px;
+    }
+
+    .divBusqueda #txtBuscaTitle {
+        font-family: 'Arial Rounded MT';
+        font-size: 2.5rem;
+    }
+
+    .divBusqueda #txtBuscaLabel {
+        font-family: var(--appBodyFindTextFont);
+        font-size: var(--appBodyFindTextSize);
+    }
+
+.divBusquedaForm {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+}
+
+    .divBusquedaForm form {
+        /*display: flex;*/
+        /*gap: 0px;*/ /* Espacio entre el input y el bot�n */
+        /*width: 100%;*/
+
+        /*background-color: yellow;*/
+    }
+
+        .divBusquedaForm #formsearch {
+            width: 100%;
+            padding: 12px 15px;
+            border: 0px solid #ddd;
+            border-radius: 8px 0px 0px 8px;
+            font-family: var(--appBodyFindTextFont);
+            font-size: var(--appBodyFindTextSize);
+            outline: none; /* Quita el contorno azul al enfocar */
+            /*transition: border-color 0.3s ease, box-shadow 0.3s ease;*/ /* Transici�n suave */
+        }
+
+        .divBusquedaForm button[type="submit"] {
+            padding: 12px 40px;
+            background-color: var(--appColorAzulino);
+            color: var(--appColorBlanco);
+            border: none;
+            border-radius: 0px 8px 8px 0px;
+            font-family: var(--appBodyFindTextFont);
+            font-size: var(--appBodyFindTextSize);
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+            .divBusquedaForm button[type="submit"]:hover {
+                background-color: var(--appColorAzulinoOver);
+            }
+
+.divCategorias {
+    /*display: flex;*/
+    gap: 5px;
+    padding-bottom: 25px;
+    padding-top: 15px;
+    text-align: center;
+}
+
+    .divCategorias .txtCategoriasTitulo {
+        color: var(--appColorNegroMate);
+        font-family: var(--appBodyFindTextFont);
+        font-size: var(--appBodyCategoriasTextSize);
+        font-weight: bolder;
+    }
+
+    .divCategorias .divCategoria {
+        background-color: var(--appColorBlanco);
+        border: 10px solid var(--appColorPlomoClaro);
+        border-radius: 20px;
+        color: var(--appColorNegroMate);
+        padding: 5px;
+    }
+
+        .divCategorias .divCategoria:focus,
+        .divCategorias .divCategoria:hover {
+            background-color: var(--appColorPlomo);
+            color: var(--appColorNegroBrillo);
+            cursor: pointer;
+        }
+
+            .divCategorias .divCategoria:hover .divTextos d {
+                background-color: var(--appColorNegroBrillo);
+                border: 3px solid var(--appColorNegroBrillo);
+            }
+
+        .divCategorias .divCategoria .divTextos {
+            /*flex-grow: 1;*/
+        }
+
+            .divCategorias .divCategoria .divTextos {
+                padding: 10px 10px 35px 10px;
+            }
+
+                .divCategorias .divCategoria .divTextos b {
+                    font-size: 2.5em;
+                    margin: 0px;
+                    padding: 15px 0px 0px 0px;
+                    text-decoration: none;
+                }
+
+                .divCategorias .divCategoria .divTextos p {
+                    border: 0px solid red;
+                    font-size: 1.25em;
+                    font-weight: bold;
+                    margin: 0px;
+                    padding: 0px 10px 0px 10px;
+                }
+
+                .divCategorias .divCategoria .divTextos c {
+                    display: block;
+                    font-size: 1.15em;
+                    margin: 0px;
+                    padding: 0px 0px 15px 0px;
+                    text-decoration: none;
+                }
+
+                .divCategorias .divCategoria .divTextos d {
+                    background-color: var(--appColorNegroMate);
+                    border: 3px solid var(--appColorNegroMate);
+                    border-radius: 25px;
+                    color: var(--appColorBlanco);
+                    font-size: 1.15em;
+                    margin: 10px 20px 20px 20px;
+                    padding: 2px 20px 5px 20px;
+                    text-decoration: none;
+                }
+
+
+.divContactos {
+    gap: 5px;
+    padding-bottom: 50px;
+    padding-top: 15px;
+    text-align: center;
+}
+
+    .divContactos .txtContactosTitulo {
+        font-family: var(--appBodyFindTextFont);
+        font-size: var(--appBodyCategoriasTextSize);
+        font-weight: bolder;
+        padding-right: 100px;
+    }
+
+    .divContactos .divContacto {
+        background-color: var(--appColorPlomo);
+        border: 10px solid var(--appColorPlomoClaro);
+        border-radius: 15px;
+        padding: 5px;
+    }
+
+        .divContactos .divContacto:focus,
+        .divContactos .divContacto:hover {
+            /*background-color: var(--appColorPlomo);*/
+            /*cursor: pointer;*/
+            /*box-shadow: rgba(135 135 135 0) 10px 10px revert;*/
+        }
+
+        .divContactos .divContacto .divTextos {
+            /*flex-grow: 1;*/
+        }
+
+        .divContactos .divContacto .divTextos {
+            padding: 10px 10px 20px 10px;
+        }
+
+            .divContactos .divContacto .divTextos b {
+                color: black;
+                font-size: 2.0em;
+                margin: 0px;
+                padding: 15px 0px 0px 0px;
+                text-decoration: none;
+            }
+
+            .divContactos .divContacto .divTextos p {
+                border: 0px solid red;
+                color: black;
+                font-size: 1.25em;
+                font-weight: bolder;
+                margin: 0px;
+                padding-left: 10px;
+                padding-right: 10px;
+                padding-top: 0px;
+                padding-bottom: 0px;
+            }
+
+            .divContactos .divContacto .divTextos c {
+                color: black;
+                font-size: 1.0em;
+                margin: 0px;
+                padding: 15px 0px 0px 0px;
+                text-decoration: none;
+            }
+
+
+
+/*** Pagina de Login ***/
+
+.divLogin {
+    background-color: var(--appColorPlomoClaro);
+    font-family: Tahoma;
+    text-align: center;
+    padding-top: 75px;
+    padding-bottom: 35px;
+}
+
+    .divLogin .divMensaje {
+    }
+
+        .divLogin .divMensaje p {
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        .divLogin .divMensaje #lblMensajeTitle {
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            font-size: 2.0rem;
+        }
+
+            .divLogin .divMensaje #lblMensajeTitle #lblAzul {
+                color: var(--appColorAzulino);
+            }
+
+        .divLogin .divMensaje img {
+            background-color: none;
+            width: 75%
+        }
+
+    .divLogin .divLogeo {
+        align-items: center;
+        border-left: 2px solid var(--appColorPlomo);
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 5px;
+    }
+
+        .divLogin .divLogeo div {
+            width: 80%;
+        }
+
+        .divLogin .divLogeo t {
+            color: var(--appColorAzulino);
+            font-family: 'Arial Rounded MT', Verdana, Geneva, Tahoma, sans-serif;
+            font-size: 1.75rem;
+            padding-bottom: 15px;
+            width: 100%;
+        }
+
+        .divLogin .divLogeo p {
+            width: 100%;
+        }
+
+        .divLogin .divLogeo a {
+            align-content: center;
+            align-items: center;
+            display: block;
+            font-family: var(--appBodyFindTextFont);
+            font-size: var(--appBodyFindTextSize);
+            justify-content: center;
+            margin: 10px 2px 10px 2px;
+            text-decoration: none;
+            width: 80%;
+        }
+
+        .divLogin .divLogeo input {
+            border: 0px solid #ddd;
+            border-radius: 10px;
+            font-family: var(--appBodyFindTextFont);
+            font-size: 1.3rem;
+            height: 50px;
+            margin: 10px;
+            outline: none;
+            padding: 12px 15px;
+            width: 80%;
+        }
+
+        .divLogin .divLogeo button[type="submit"] {
+            /*margin: 0;*/
+            width: 80%;
+        }
+
+
+
+/*** Pagina de registro de usuario ***/
+
+.divRegistre {
+    background-color: var(--appColorPlomoClaro);
+    font-family: Tahoma;
+    text-align: center;
+    padding-top: 40px;
+    padding-bottom: 35px;
+}
+
+    .divRegistre img {
+        background-color: none;
+        padding-bottom: 10px;
+        width: 25%
+    }
+
+    .divRegistre .divPersonal {
+        background-color: var(--appColorBlanco);
+        border-radius: 10px;
+    }
+
+        .divRegistre .divPersonal p {
+            margin-top: 0;
+            margin-bottom: 0px;
+        }
+
+        .divRegistre .divPersonal #lblTitle {
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            font-size: 1.5rem;
+            font-weight: bold;
+            padding-top: 15px;
+        }
+
+        .divRegistre .divPersonal #lblMensaje {
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            font-size: 1.0rem;
+            color: var(--appColorNegroMate);
+            padding-bottom: 10px;
+        }
+
+        .divRegistre .divPersonal .divDatos {
+            border-top: 1px solid #ddd;
+            font-family: var(--appBodyFindTextFont);
+            outline: none;
+            width: 100%;
+            text-align: left;
+        }
+
+            .divRegistre .divPersonal .divDatos .row {
+                border-left: 10px solid var(--appColorBlanco);
+                border-right: 10px solid var(--appColorBlanco);
+                padding: 10px 5px 5px 5px; /* 5px 5px 5px 5px; */
+            }
+
+                .divRegistre .divPersonal .divDatos .row .rowBoton {
+                    padding-top: 20px;
+                }
+                
+                .divRegistre .divPersonal .divDatos .row a {
+                    margin: 2px 2px 35px 2px;
+                    padding-left: 25px;
+                    padding-right: 25px;
+                    padding-top: 10px;
+                    padding-bottom: 15px;
+                    text-decoration: none;
+                }
+
+            .divRegistre .divPersonal .divDatos {
+                /*text-align: center;*/
+            }
+
+                .divRegistre .divPersonal .divDatos .rowcenter {
+                    padding-bottom: 35px;
+                    padding-top: 35px;
+                    text-align: center;
+                }
+
+                    .divRegistre .divPersonal .divDatos .rowcenter a {
+                        margin: 20px 2px 35px 2px;
+                        padding-left: 75px;
+                        padding-right: 75px;
+                        padding-top: 10px;
+                        padding-bottom: 10px;
+                        text-decoration: none;
+                    }
+
+                    .divRegistre .divPersonal .divDatos .rowcenter button {
+                        margin: 0px 2px 35px 2px;
+                        padding-left: 75px;
+                        padding-right: 75px;
+                    }
+
+
+
+    .divRegistre .divOfertas {
+        background-color: var(--appColorBlanco);
+        /*border-radius: 0px;*/
+        padding-left: 30px;
+        padding-right: 30px;
+    }
+
+        .divRegistre .divOfertas .divHeader {
+            /*background-color: var(--appColorAzul);*/
+            /*border-radius: 3px;
+            color: var(--appColorBlanco);
+            border-top: 5px solid var(--appColorAzul);*/
+        }
+
+            .divRegistre .divOfertas .divHeader .cell {
+                background-color: var(--appColorAzul);
+                border-radius: 5px;
+                border-left: 1px solid var(--appColorBlanco);
+                border-right: 1px solid var(--appColorBlanco);
+                color: var(--appColorBlanco);
+                padding-top: 8px;
+            }
+
+        .divRegistre .divOfertas .divRow {
+            background-color: var(--appColorPlomoClaro);
+        }
+
+            .divRegistre .divOfertas .divRow .cellleft {
+                /*background-color: var(--appColorAzul);*/
+                /*border-radius: 5px;*/
+                border: 1px solid var(--appColorBlanco);
+                color: var(--appColorNegroMate);
+                padding-top: 8px;
+                text-align: left;
+            }
+
+            .divRegistre .divOfertas .divRow .cell {
+                /*background-color: var(--appColorAzul);*/
+                /*border-radius: 5px;*/
+                border: 1px solid var(--appColorBlanco);
+                color: var(--appColorNegroMate);
+                padding-top: 8px;
+            }
+
+        .divRegistre .divOfertas .rowcenter {
+            background-color: var(--appColorBlanco);
+            text-align: center;
+            padding-bottom: 10px;
+            padding-top: 40px;
+        }
+
+            .divRegistre .divOfertas .rowcenter a {
+                margin: 20px 2px 35px 2px;
+                padding-left: 75px;
+                padding-right: 75px;
+                padding-top: 10px;
+                padding-bottom: 10px;
+                text-decoration: none;
+            }
+
+
+/*** Pagina de Ofertas ***/
+
+.divOfertas {
+    /*display: flex;*/
+    gap: 5px;
+    padding-bottom: 25px;
+    padding-top: 15px;
+    text-align: center;
+}
+
+    .divOfertas .txtOfertasTitulo {
+        color: var(--appColorNegroBrillo);
+        font-family: var(--appBodyFindTextFont);
+        font-size: var(--appBodyCategoriasTextSize);
+        font-weight: bolder;
+    }
+
+    .divOfertas .divOferta {
+        background-color: var(--appColorBlanco);
+        border: 10px solid var(--appColorPlomoClaro);
+        border-radius: 20px;
+        color: var(--appColorNegroMate);
+        padding: 15px 25px 20px 25px;
+        text-align: left;
+    }
+
+        .divOfertas .divOferta:focus,
+        .divOfertas .divOferta:hover {
+            background-color: var(--appColorPlomo);
+            color: var(--appColorNegroBrillo);
+            cursor: pointer;
+        }
+
+        .divOfertas .divOferta img {
+            max-height: 150px;
+            max-width: 125px;
+            width: 125px;
+        }
+
+        .divOfertas .divOferta .txtPuesto {
+            color: var(--appColorAzul);
+            font-family: var(--appBodyFindTextFont);
+            font-size: 1.25em;
+            font-weight: bold;
+            margin: 0px;
+            padding: 15px 0px 0px 25px;
+            text-decoration: none;
+        }
+
+        .divOfertas .divOferta .txtEmpresa {
+            color: var(--appColorAzulinoOver);
+            font-family: var(--appBodyFindTextFont);
+            font-size: 1.1em;
+            /*font-weight: bold;*/
+            margin: 0px;
+            padding: 15px 0px 0px 25px;
+            text-decoration: none;
+        }
+
+        .divOfertas .divOferta .txtTextos {
+            color: var(--appColorNegroBrillo);
+            font-family: var(--appBodyFindTextFont);
+            font-size: 1.0em;
+            /*font-weight: bold;*/
+            margin: 0px;
+            padding: 15px 0px 0px 25px;
+            text-decoration: none;
+        }
+
+
+
+/*** Pagina de Oferta Individual ***/
+
+.divAnuncio {
+    /*display: flex;*/
+    background-color: var(--appColorBlanco);
+    border: 3em solid var(--appColorPlomoClaro);
+    border-radius: 100px 0px;
+    gap: 5px;
+    padding-bottom: 25px;
+    padding-top: 15px;
+    /*text-align: center;*/
+}
+
+    .divAnuncio img {
+        max-height: 150px;
+        max-width: 125px;
+        width: 125px;
+        vertical-align: top;
+    }
+
+    .divAnuncio table {
+    }
+
+        .divAnuncio .txtPuesto {
+            color: var(--appColorAzul);
+            font-family: var(--appBodyFindTextFont);
+            font-size: 1.75em;
+            font-weight: bold;
+            margin: 0px;
+            padding: 15px 0px 0px 25px;
+            text-decoration: none;
+        }
+
+        .divAnuncio .txtEmpresa {
+            color: var(--appColorAzulinoOver);
+            font-family: var(--appBodyFindTextFont);
+            font-size: 1.25em;
+            font-weight: bold;
+            margin: 0px;
+            padding: 5px 0px 10px 25px;
+            text-decoration: none;
+        }
+
+        .divAnuncio .lblTextos {
+            color: var(--appColorNegroBrillo);
+            font-family: var(--appBodyFindTextFont);
+            font-size: 1.0em;
+            font-weight: bold;
+            margin: 10px;
+            padding-left: 15px;
+            text-decoration: none;
+        }
+
+        .divAnuncio .txtTextos {
+            color: var(--appColorNegroBrillo);
+            font-family: var(--appBodyFindTextFont);
+            font-size: 1.0em;
+            /*font-weight: bold;*/
+            margin: 3px;
+            padding: 5px 0px 5px 25px;
+            text-decoration: none;
+        }
+
+    .divAnuncio .divDescripcion {
+        padding: 25px 25px 15px 25px;
+    }
+
+        .divAnuncio .divDescripcion .txtTitulo {
+            color: var(--appColorNegroBrillo);
+            display: block;
+            font-size: 1.1em;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+    .divAnuncio .divRequisitos {
+        padding: 15px 25px 15px 25px;
+    }
+
+        .divAnuncio .divRequisitos .txtTitulo {
+            color: var(--appColorNegroBrillo);
+            display: block;
+            font-size: 1.1em;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+    .divAnuncio .divBoton {
+        padding: 15px 25px 25px 25px;
+        text-align: center;
+    }
+
+        .divAnuncio .divBoton .button {
+            width: 100%;
+        }
+
+
+.divAdmin {
+    
+}
+
+    .divAdmin .divTitulo {
+        padding-top: 35px;
+        text-align: center;
+    }
+
+        .divAdmin .divTitulo .lblMensajeTitle {
+            color: var(--appColorNegroBrillo);
+            font-family: var(--appBodyFindTextFont);
+            font-size: 1.75em;
+            font-weight: bolder;
+        }
+
+    .divAdmin .divFiltros {
+        padding-top: 5px;
+        /*text-align: center;*/
+    }
+
+        .divAdmin .divFiltros button {
+            margin-top: 23px;
+            height: 40px;
+            width: 100%;
+        }
+
+    .divAdmin .btnExportar {
+        margin-top: 23px;
+        width: 100%;
+        /*background-color: aqua;*/
+        padding: 10px;
+        padding-left: 50px;
+        padding-right: 50px;
+    }
+
+
+
+
+    .divAdmin .divGrilla {
+        background-color: var(--appColorBlanco);
+        /*border-radius: 0px;*/
+        padding-left: 30px;
+        padding-right: 30px;
+    }
+
+        .divAdmin .divGrilla .divHeader {
+            /*background-color: var(--appColorAzul);*/
+            /*border-radius: 3px;
+            color: var(--appColorBlanco);
+            border-top: 5px solid var(--appColorAzul);*/
+        }
+
+            .divAdmin .divGrilla .divHeader .cell {
+                background-color: var(--appColorAzul);
+                border-radius: 5px;
+                border-left: 1px solid var(--appColorBlanco);
+                border-right: 1px solid var(--appColorBlanco);
+                color: var(--appColorBlanco);
+                padding-top: 8px;
+            }
+
+        .divAdmin .divGrilla .divRow {
+            background-color: var(--appColorPlomoClaro);
+        }
+
+            .divAdmin .divGrilla .divRow .cellleft {
+                /*background-color: var(--appColorAzul);*/
+                /*border-radius: 5px;*/
+                border: 1px solid var(--appColorBlanco);
+                color: var(--appColorNegroMate);
+                padding-top: 8px;
+                text-align: left;
+            }
+
+            .divAdmin .divGrilla .divRow .cell {
+                /*background-color: var(--appColorAzul);*/
+                /*border-radius: 5px;*/
+                border: 1px solid var(--appColorBlanco);
+                color: var(--appColorNegroMate);
+                padding-top: 8px;
+            }
+
+        .divAdmin .divGrilla .rowcenter {
+            background-color: var(--appColorBlanco);
+            text-align: center;
+            padding-bottom: 10px;
+            padding-top: 40px;
+        }
+
+            .divAdmin .divGrilla .rowcenter a {
+                margin: 20px 2px 35px 2px;
+                padding-left: 75px;
+                padding-right: 75px;
+                padding-top: 10px;
+                padding-bottom: 10px;
+                text-decoration: none;
+            }
+
+
+    .divAdmin .divTabla {
+        padding-top: 5px;
+        padding-bottom: 30px;
+    }
+
+        .divAdmin .divTabla table {
+            table-layout: fixed;
+            width: 100%;
+            /*background-color: indianred;*/
+        }
+
+            .divAdmin .divTabla table tr {
+                border: 3px solid white;
+            }
+
+            .divAdmin .divTabla table tr th {
+                background-color: var(--appColorNegroMate); /*  darkblue;  */
+                border-left: 2px solid white;
+                border-right: 2px solid white;
+                border-radius: 12px 5px;
+                color: white;
+                text-align: center;
+                height: 40px;
+                width: 2%; /* La primera columna ocupará el 30% del ancho total */
+            }
+
+                .divAdmin .divTabla table tr th:nth-child(1) { width: 7%; }   /* La primera columna ocupará el 30% del ancho total */
+                .divAdmin .divTabla table tr th:nth-child(2) { width: 15%; }  /* La segunda columna ocupará el 30% del ancho total */
+                .divAdmin .divTabla table tr th:nth-child(3) { width: 3%; }  /* La segunda columna ocupará el 30% del ancho total */
+                .divAdmin .divTabla table tr th:nth-child(4) { width: 5%; }   /* La cuarta columna ocupará el 30% del ancho total */
+                .divAdmin .divTabla table tr th:nth-child(5) { width: 5%; }   /* La quinta columna ocupará el 30% del ancho total */
+                .divAdmin .divTabla table tr th:nth-child(6) { width: 3%; }   /* La quinta columna ocupará el 30% del ancho total */
+                .divAdmin .divTabla table tr th:nth-child(7) { width: 3%; }   /* La quinta columna ocupará el 30% del ancho total */
+                .divAdmin .divTabla table tr th:nth-child(8) { width: 3%; }   /* La quinta columna ocupará el 30% del ancho total */
+                
+            .divAdmin .divTabla table tr td {
+                /*background-color: var(--appColorAzul);*/ /*  darkblue;  */
+                border-right: 3px solid white;
+                border-left: 1px solid white;
+                border-bottom: 1px solid white;
+                /*color: white;*/
+                /*text-align: center;*/
+                height: 35px;
+                padding-left: 5px;
+                padding-right: 5px;
+                width: 2%; /* La primera columna ocupará el 30% del ancho total */
+            }
+
+                .divAdmin .divTabla table tr td:nth-child(3) { text-align: center; }
+                .divAdmin .divTabla table tr td:nth-child(6) { text-align: center; }
+                .divAdmin .divTabla table tr td:nth-child(7) { text-align: center; }
+                .divAdmin .divTabla table tr td:nth-child(8) { text-align: center; }
+
+/* La primera columna ocupará el 30% del ancho total */
+
+            /*.divAdmin table td:nth-child(1) {
+                width: 15%;*/ /* La primera columna ocupará el 30% del ancho total */
+            /*}
+
+            .divAdmin table td:nth-child(5) {
+                width: 10%;*/ /* La primera columna ocupará el 30% del ancho total */
+            /*}*/

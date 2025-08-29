@@ -1,0 +1,175 @@
+﻿@{
+    ViewData["Title"] = "Registro de Personas";
+}
+
+@model clsEntidades.entAppUsuario
+@using (Html.BeginForm("Registro", "Home", FormMethod.Post))
+{
+    @Html.HiddenFor(model => model.IdUsuario)
+    <div class="container-fluid divPlomo">
+        <div class="container divRegistre">
+            <img class="imglogo" href="~/" src="~/img/lavictoria.png" />
+            <div class="row">
+                <div class="col-md-2 col-sm-12"></div>
+
+                <div class="divPersonal col-md-8 col-sm-12">
+                    @if (Model.IdUsuario == 0)
+                    {
+                        <p id="lblTitle">Crea tu cuenta</p>
+                    }
+                    else
+                    {
+                        <p id="lblTitle">Editar tu cuenta</p>
+                    }
+
+                    <p id="lblMensaje">Es r&aacute;pido y facil</p>
+
+                    @if (ViewBag.MsgError != null)
+                    {
+                        <div class="alert alert-danger divIzquierda">
+                            <p><strong>Errores en la grabacion</strong></p>
+                            @Html.Raw(ViewBag.MsgError)
+                        </div>
+                    }
+
+                    <div class="divDatos col-md-12">
+                        <div class="row">
+                            <div class="form-group col-md-4 col-sm-12">
+                                @Html.LabelFor(model => model.ApellidoPaterno, htmlAttributes: new { @class = "control-label etiqueta" })
+                                @Html.EditorFor(model => model.ApellidoPaterno, new { htmlAttributes = new { @class = "form-control", autocomplete = "off" } })
+                            </div>
+                            <div class="form-group col-md-4 col-sm-12">
+                                @Html.LabelFor(model => model.ApellidoMaterno, htmlAttributes: new { @class = "control-label etiqueta" })
+                                @Html.EditorFor(model => model.ApellidoMaterno, new { htmlAttributes = new { @class = "form-control", autocomplete = "off" } })
+                            </div>
+                            <div class="form-group col-md-4 col-sm-12">
+                                @Html.LabelFor(model => model.Nombres, htmlAttributes: new { @class = "control-label etiqueta" })
+                                @Html.EditorFor(model => model.Nombres, new { htmlAttributes = new { @class = "form-control", autocomplete = "off" } })
+                                @Html.ValidationMessageFor(model => model.Nombres, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="form-group col-md-4 col-sm-12">
+                                @Html.LabelFor(model => model.NumeroDocumento, htmlAttributes: new { @class = "control-label etiqueta" })
+                                @Html.EditorFor(model => model.NumeroDocumento, new { htmlAttributes = new { @class = "form-control", autocomplete = "off" } })
+                            </div>
+                            <div class="form-group col-md-4 col-sm-12">
+                                @Html.LabelFor(model => model.FechaNacimiento, htmlAttributes: new { @class = "control-label etiqueta" })
+                                @Html.EditorFor(model => model.FechaNacimiento, new { htmlAttributes = new { @class = "form-control", autocomplete = "off" } })
+                            </div>
+                            <div class="form-group col-md-4 col-sm-12">
+                                @Html.LabelFor(model => model.Celular, htmlAttributes: new { @class = "control-label etiqueta" })
+                                @Html.EditorFor(model => model.Celular, new { htmlAttributes = new { @class = "form-control", autocomplete = "off" } })
+                                @Html.ValidationMessageFor(model => model.Celular, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="form-group col-md-6 col-sm-12">
+                                @Html.LabelFor(model => model.Correo, htmlAttributes: new { @class = "control-label etiqueta" })
+                                @Html.EditorFor(model => model.Correo, new { htmlAttributes = new { @class = "form-control", autocomplete = "off" } })
+                                <span asp-validation-for="Correo" class="text-danger"></span>
+                            </div>
+                            <div class="form-group col-md-6 col-sm-12">
+                                @Html.LabelFor(model => model.CorreoValidacion, htmlAttributes: new { @class = "control-label etiqueta" })
+                                @Html.EditorFor(model => model.CorreoValidacion, new { htmlAttributes = new { @class = "form-control", autocomplete = "off" } })
+                                <span asp-validation-for="CorreoValidacion" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="form-group col-md-6 col-sm-12">
+                                @Html.LabelFor(model => model.Clave, htmlAttributes: new { @class = "control-label etiqueta" })
+                                @* @Html.EditorFor(model => model.Clave, new { htmlAttributes = new { @class = "form-control", type = "password" } }) *@
+                                @Html.PasswordFor(model => model.Clave, new { @class = "form-control", autocomplete = "new-password" })
+                            </div>
+                            <div class="form-group col-md-6 col-sm-12">
+                                @Html.LabelFor(model => model.ClaveValidacion, htmlAttributes: new { @class = "control-label etiqueta" })
+                                @* @Html.EditorFor(model => model.ClaveValidacion, new { htmlAttributes = new { @class = "form-control", type = "password" } }) *@
+                                @Html.PasswordFor(model => model.ClaveValidacion, new { @class = "form-control", autocomplete = "new-password" })
+                            </div>
+                        </div>
+                        <div>
+                            <a>Carga de CV (Tamaño maximo 25 MB).</a>
+                        </div>
+                        <div class="rowcenter">
+                            <input id="objFileUpload" type="file" />
+                            <a href="#" onclick="subLoadFile(@Model.IdUsuario);">Cargar CV</a>
+
+                            <p id="divMensaje"></p>
+                        </div>
+                        <div class="rowcenter">
+                            @if (Model.IdUsuario == 0)
+                            {
+                                <a href="@Url.Action("Registro", "Business")" class="btnBlanco">Soy Empresa</a>
+                                <button type="submit" class="btnAzul">Registrarte</button>
+                            }
+                            else 
+                            {
+                                <button type="submit" class="btnAzul">Guardar</button>
+                                @* <a href="@Url.Action("Login", "Home")" class="col-md-2 col-sm-6 btnAzul">Cerrar&nbsp;Sesion</a> *@
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-2 col-sm-12"></div>
+            </div>
+        </div>
+    </div>
+}
+
+@section scripts {
+    <script>
+
+        // Obtener todos los campos de texto del formulario
+        // const campos = document.querySelectorAll('.mi-campo');
+        const campos = document.querySelectorAll('.form-control');
+
+        campos.forEach(campo => {
+            campo.addEventListener('keydown', (e) => {
+                // Verificar si la tecla presionada es Enter (código 13)
+                if (e.key === 'Enter') {
+                    e.preventDefault(); // Detener el comportamiento por defecto (envío del formulario)
+
+                    // Encontrar el siguiente campo en el DOM
+                    const currentIndex = Array.from(campos).indexOf(e.target);
+                    const nextIndex = currentIndex + 1;
+
+                    if (nextIndex < campos.length) {
+                        campos[nextIndex].focus(); // Mover el foco al siguiente campo
+                    } else {
+                        // Opcional: Si es el último campo, puedes enfocar el primero
+                        // o no hacer nada.
+                    }
+                }
+            });
+        });
+
+        function subLoadFile(prmIdUsuario) {
+            var fileInput = document.getElementById('objFileUpload');
+                var objFile = fileInput.files[0];
+                
+                if (objFile) {
+                    var formData = new FormData();
+                    formData.append('prmIdUsuario', prmIdUsuario);
+                    formData.append('prmFile', objFile);
+                    
+                    $.ajax({
+                        url: '@Url.Action("SubirArchivo", "Home")',
+                        type: 'POST',
+                        data: formData,
+                        processData: false,
+                        contentType: false,
+                        success: function (result) {
+                            $('#divMensaje').text(result).css('color', 'green');
+                        },
+                        error: function (xhr, status, error) {
+                            $('#divMensaje').text('Error al subir el archivo: ' + error).css('color', 'red');
+                        }
+                    });
+                } else {
+                    $('#divMensaje').text('Por favor, selecciona un archivo.').css('color', 'red');
+                }
+        }
+
+    </script>
+}

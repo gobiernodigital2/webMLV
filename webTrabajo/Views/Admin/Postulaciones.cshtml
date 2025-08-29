@@ -1,0 +1,64 @@
+﻿@{
+    ViewData["Title"] = "Administrador del Sistema";
+}
+
+@model List<clsEntidades.entAppUsuario>
+@using (Html.BeginForm("Index", "Admin", FormMethod.Post))
+{
+    <div class="container-fluid divPlomo">
+        <div class="divAdmin container">
+            <div class="row">
+                <div class="rowcenter col-md-12 col-sm-12">
+                    <p id="lblMensajeTitle">Administraci&oacute;n del Sistema</p>
+                </div>
+                <div class="divGrilla col-md-12">
+                    <div class="divHeader row">
+                        <div class="cell col-md-1 col-sm-1">
+                            <label class="form-label">ID</label>
+                        </div>
+                        <div class="cell col-md-1 col-sm-1">
+                            <label class="form-label">Tipo Persona</label>
+                        </div>
+                        <div class="cell col-md-5 col-sm-5">
+                            <label class="form-label">Razon Social</label>
+                        </div>
+                        <div class="cell col-md-5 col-sm-5">
+                            <label class="form-label">Persona</label>
+                        </div>
+                    </div>
+                    @foreach (var item in Model)
+                    {
+                        <div class="divRow row">
+                            <div class="cell col-md-1 col-sm-1">
+                                <label class="form-label">@Html.DisplayFor(modelItem => item.IdUsuario)</label>
+                            </div>
+                            <div class="cell col-md-1 col-sm-1">
+                                <label class="form-label">@Html.DisplayFor(modelItem => item.TipoPersona)</label>
+                            </div>
+                            <div class="cell col-md-5 col-sm-5">
+                                @* <label class="form-label">@Html.DisplayFor(modelItem => item.RazonSocial)</label> *@
+                                @Html.ActionLink(@item.RazonSocial, "ListadoOfertas", "Admin", new { IdUsuario = item.IdUsuario }, null)
+                            </div>
+                            <div class="cell col-md-5 col-sm-5">
+                                @if (item.RazonSocial.Length > 0)
+                                {
+                                    <label class="form-label">@Html.DisplayFor(modelItem => item.NombresApellidos)</label>
+                                }
+                                else
+                                {
+                                    @Html.ActionLink(@item.NombresApellidos, "ListadoPostulaciones", "Admin", new { IdUsuario = item.IdUsuario }, null)
+                                }
+
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <div class="divRow rowcenter">
+                    <a href="@Url.Action("Login", "Home")" class="col-md-2 col-sm-6 btnAzul">Cerrar Sesion</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+}

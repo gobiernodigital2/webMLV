@@ -1,0 +1,113 @@
+﻿@{
+    ViewData["Title"] = "Registro de Anuncios";
+}
+
+@model clsEntidades.AppLaboral.entLabAnuncio
+@using (Html.BeginForm("Anuncio", "Business", FormMethod.Post))
+{
+    @Html.HiddenFor(model => model.IdAnuncio)
+    @if (ViewBag.MsgError != null)
+    {
+        <div class="alert alert-danger divIzquierda">
+            <p><strong>Errores en la grabacion</strong></p>
+            @Html.Raw(ViewBag.MsgError)
+        </div>
+    }
+
+    <div class="container-fluid divPlomo">
+        <div class="container divRegistre">
+            <div class="row">
+                <div class="divPersonal col-md-12">
+                    <p id="lblTitle">Registra Tu Anuncio</p>
+                    <p id="lblMensaje">Es r&aacute;pido y facil</p>
+                    <div class="divDatos col-md-12">
+                        <div class="row">
+                            <div class="cell col-md-2 col-sm-12">
+                                <input type="text" class="form-control" id="txtPuesto" placeholder="" value="@ViewBag.NumeroRuc" readonly>
+                            </div>
+                            <div class="cell col-md-10 col-sm-12">
+                                <input type="text" class="form-control" id="txtPuesto" placeholder="" value="@ViewBag.RazonSocial" readonly>
+                            </div>
+                        </div>
+                    </div>
+                    <br />
+                    <div class="divDatos col-md-12">
+                        <div class="row">
+                            <div class="cell col-md-2 col-sm-12">
+                                @Html.LabelFor(model => model.Anuncio, htmlAttributes: new { @class = "control-label etiqueta" })
+                            </div>
+                            <div class="cell col-md-10 col-sm-12">
+                                @Html.EditorFor(model => model.Anuncio, new { htmlAttributes = new { @class = "form-control" } })
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="cell col-md-2 col-sm-12">
+                                @Html.LabelFor(model => model.IdTipoCategoria, htmlAttributes: new { @class = "control-label etiqueta" })
+                            </div>
+                            <div class="cell col-md-10 col-sm-12">
+                                @Html.DropDownListFor(model => model.IdTipoCategoria, ViewBag.lstCategoria as SelectList, "--- Seleccione ---", new { @class = "form-control" })
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="cell col-md-2 col-sm-12 col-lg-2">
+                                @Html.LabelFor(model => model.IdTipoModalidad, htmlAttributes: new { @class = "control-label etiqueta" })
+                            </div>
+                            <div class="cell col-md-4 col-sm-12 col-lg-2">
+                                @Html.DropDownListFor(model => model.IdTipoModalidad, ViewBag.lstModalidad as SelectList, "--- Seleccione ---", new { @class = "form-control" })
+                            </div>
+                        @* </div>
+                        <div class="row"> *@
+                            <div class="cell col-md-2 col-sm-12 col-lg-1">
+                                @Html.LabelFor(model => model.Vacantes, htmlAttributes: new { @class = "control-label etiqueta" })
+                            </div>
+                            <div class="cell col-md-4 col-sm-12 col-lg-1">
+                                @Html.EditorFor(model => model.Vacantes, new { htmlAttributes = new { @class = "form-control" } })
+                            </div>
+                        @* </div>
+                        <div class="row"> *@
+                            <div class="cell col-md-2 col-sm-12 col-lg-1">
+                                @Html.LabelFor(model => model.Sueldo, htmlAttributes: new { @class = "control-label etiqueta" })
+                            </div>
+                            <div class="cell col-md-4 col-sm-12 col-lg-2">
+                                @Html.EditorFor(model => model.Sueldo, new { htmlAttributes = new { @class = "form-control" } })
+                            </div>
+                            @*</div>
+                        <div class="row"> *@
+                            <div class="cell col-md-2 col-sm-12 col-lg-1">
+                                @Html.LabelFor(model => model.FechaVencimiento, htmlAttributes: new { @class = "control-label etiqueta" })
+                            </div>
+                            <div class="cell col-md-4 col-sm-12 col-lg-2">
+                                @Html.EditorFor(model => model.FechaVencimiento, new { htmlAttributes = new { @class = "form-control", autocomplete = "off" } })
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="cell col-md-2 col-sm-12">
+                                @Html.LabelFor(model => model.Descripcion, htmlAttributes: new { @class = "control-label etiqueta" })
+                            </div>
+                            <div class="cell col-md-10 col-sm-12">
+                                @Html.TextAreaFor(model => model.Descripcion, new { @class = "form-control", rows = 20 })
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="cell col-md-2 col-sm-12">
+                                @Html.LabelFor(model => model.Condiciones, htmlAttributes: new { @class = "control-label etiqueta" })
+                            </div>
+                            <div class="cell col-md-10 col-sm-12">
+                                @Html.TextAreaFor(model => model.Condiciones, new { @class = "form-control", @id = "editorCondiciones", rows = 10 })
+                            </div>
+                        </div>
+
+                        <div class="rowcenter">
+                            <div class="cell col-md-12 col-sm-12">
+                                <button id="btnGrabarAnuncio" type="submit" class="btnAzul" onclick="subShowDetails();"> Grabar Anuncio</button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}

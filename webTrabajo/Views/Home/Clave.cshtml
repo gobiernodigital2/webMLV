@@ -1,0 +1,41 @@
+﻿@{
+    ViewData["Title"] = "Renovar contraseña";
+}
+
+@model clsEntidades.entAppUsuario
+@using (Html.BeginForm("Clave", "Home", FormMethod.Post))
+{
+    @Html.HiddenFor(model => model.IdUsuario)
+    @Html.HiddenFor(model => model.Correo)
+    @Html.HiddenFor(model => model.NumeroDocumento)
+    <div class="container-fluid divPlomo">
+        <div class="divLogin container">
+            <div class="row">
+                <div class="divMensaje col-md-6 col-sm-12">
+                    <p id="lblMensajeTitle">Encuentra el trabajo</p>
+                    <p id="lblMensajeTitle">
+                        <a>que </a>
+                        <a id="lblAzul">est&aacute;s buscando.</a>
+                    </p>
+                    <img class="imglogo" href="~/" src="~/img/lavictoria.png" />
+                </div>
+                <div class="divLogeo col-md-6 col-sm-12">
+                    <t>Renovar Contraseña</t>
+
+                    @if (ViewBag.MsgError != null)
+                    {
+                        <div class="alert alert-danger divIzquierda">
+                            <p><strong>Error al ingresar datos para renovaci&oacute;n de contraseña</strong></p>
+                            @Html.Raw(ViewBag.MsgError)
+                        </div>
+                    }
+                    @* @Html.TextBoxFor(model => model.NombresApellidos, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } }) *@
+                    @Html.PasswordFor(model => model.Clave, new { @class = "form-control", autocomplete = "new-password", placeholder = "Nueva contraseña" })
+                    @Html.PasswordFor(model => model.ClaveValidacion, new { @class = "form-control", autocomplete = "new-password", placeholder = "Repita contraseña" })
+                    <button type="submit" class="btnAzul">Recuperar contraseña</button>
+                    <a href="@Url.Action("Login", "Home")" class="btnBlanco">Iniciar Sesion</a>
+                </div>
+            </div>
+        </div>
+    </div>
+}

@@ -1,0 +1,105 @@
+﻿@{
+    ViewData["Title"] = "Registro de Empresas";
+}
+
+@model List<clsEntidades.AppLaboral.entLabAnuncio>
+@using (Html.BeginForm("Registro", "Business", FormMethod.Post))
+{
+    <div class="container-fluid divPlomo">
+        <div class="container divRegistre">
+            <div class="row">
+                <div class="divPersonal col-md-12">
+                    <p id="lblTitle">Registro de Ofertas Laborales</p>
+                    <p id="lblMensaje">Es r&aacute;pido y facil</p>
+                    <div class="divDatos col-md-12">
+                        <div class="row">
+                            <div class="form-group col-md-3 col-sm-12">
+                                <input type="text" class="form-control" id="txtPuesto" placeholder="" value="@ViewBag.NumeroRuc" readonly>
+                            </div>
+                            <div class="form-group col-md-9 col-sm-12">
+                                <input type="text" class="form-control" id="txtPuesto" placeholder="" value="@ViewBag.RazonSocial" readonly>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="divOfertas col-md-12">
+                    <div class="divHeader row">
+                        <div class="cell col-md-5 col-sm-12">
+                            <label class="form-label">Descripcion de la Oferta</label>
+                        </div>
+                        <div class="cell col-md-2 col-sm-6">
+                            <label class="form-label">Categoria</label>
+                        </div>
+                        <div class="cell col-md-2 col-sm-6">
+                            <label class="form-label">Modalidad</label>
+                        </div>
+                        <div class="cell col-md-1 col-sm-4">
+                            <label class="form-label">Vacantes</label>
+                        </div>
+                        <div class="cell col-md-1 col-sm-4">
+                            <label class="form-label">Sueldo</label>
+                        </div>
+                        <div class="cell col-md-1 col-sm-4">
+                            <label class="form-label">Postulantes</label>
+                        </div>
+                    </div>
+                    @foreach (var item in Model)
+                    {
+                        <div class="divRow row">
+                            <div class="cellleft col-md-5 col-sm-12">
+                                @Html.ActionLink(@item.Anuncio, "Anuncio", "Business", new { idAnuncio = item.IdAnuncio }, null)
+                            </div>
+                            <div class="cell col-md-2 col-sm-6">
+                                <label class="form-label">@Html.DisplayFor(modelItem => item.TipoCategoria)</label>
+                            </div>
+                            <div class="cell col-md-2 col-sm-6">
+                                <label class="form-label">@Html.DisplayFor(modelItem => item.TipoModalidad)</label>
+                            </div>
+                            <div class="cell col-md-1 col-sm-4">
+                                <label class="form-label">@Html.DisplayFor(modelItem => item.Vacantes)</label>
+                            </div>
+                            <div class="cell col-md-1 col-sm-4">
+                                <label class="form-label">@Html.DisplayFor(modelItem => item.Sueldo)</label>
+                            </div>
+                            <div class="cell col-md-1 col-sm-4">
+                                @if (item.NumeroPostulaciones == 0)
+                                {
+                                    <label class="form-label">@Html.DisplayFor(modelItem => item.NumeroPostulaciones)</label>
+                                }
+                                else
+                                {
+                                    @Html.ActionLink(@item.NumeroPostulaciones.ToString(), "Postulaciones", "Business", new { idAnuncio = item.IdAnuncio }, null)
+                                }
+                            </div>
+                        </div>
+                    }
+                    <div class="divRow rowcenter">
+                        @* <a href="@Url.Action("Registro", "Business")" class="col-md-2 col-sm-6 btnBlanco">Editar Empresa</a> *@
+                        <a href="@Url.Action("Anuncio", "Business")" class="col-md-2 col-sm-6 btnBlanco"> Nueva Oferta</a>
+                        @* <a href="@Url.Action("Login", "Home")" class="col-md-2 col-sm-6 btnAzul">Cerrar Sesion</a> *@
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+}
+
+@section scripts {
+    <script>
+        
+        function subShowDetails() {
+            const varMostrar = document.getElementById('btnMostrarDetalles');
+            const varDetalle = document.getElementById('divDetalles');
+
+            varDetalle.classList.toggle('divOculto');
+            if (varMostrar.innerText == 'Mostrar datos'){
+                varMostrar.innerText = "Ocultar datos";
+            }
+            else{
+                varMostrar.innerText = "Mostrar datos";
+            }
+        }
+        
+    </script>
+}
